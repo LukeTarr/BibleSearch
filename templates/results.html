@@ -1,25 +1,46 @@
 {{define "results"}}
-<section id="searchResultArea" class="mt-4" aria-live="polite">
+<section id="searchResultArea" class="mt-8 pb-4" aria-live="polite">
   {{if .Error}}
-  <p class="mt-10 text-center italic text-ink-soft">{{.Error}}</p>
+  <div role="alert" class="flex items-start gap-3 rounded-xl border border-danger-border bg-danger-bg px-4 py-3.5 text-sm text-danger">
+    <svg viewBox="0 0 24 24" class="size-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8v4M12 16h.01" />
+    </svg>
+    <p>{{.Error}}</p>
+  </div>
   {{else if .Results}}
-  <p class="mt-10 mb-10 text-center text-ink-soft">
-    <span class="italic">Nearest in meaning to</span> “{{.Query}}”
-  </p>
-  <ol class="passages">
+  <div class="flex flex-wrap items-baseline justify-between gap-2 pb-3 mb-4 border-b border-border">
+    <p class="text-sm text-ink-muted">
+      Closest matches for <span class="font-medium text-ink">“{{.Query}}”</span>
+    </p>
+    <span class="text-xs font-medium text-ink-faint tabular-nums">{{len .Results}} results</span>
+  </div>
+  <ol class="results-list space-y-3">
     {{range .Results}}
     <li>
-      <a href="{{.Metadata.ReferenceLink}}" target="_blank" rel="noopener noreferrer" class="group block text-center">
-        <p class="relative inline-block text-sm uppercase tracking-[0.2em] -mr-[0.2em] text-plum" style="font-feature-settings: 'lnum'">
-          {{.Metadata.Book}} {{.Metadata.Chapter}}:{{.Metadata.Verse}}
-          <svg viewBox="0 0 24 24" class="absolute left-full top-1/2 -translate-y-1/2 ml-1 size-3.5 opacity-0 -translate-x-1 transition group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7M8 7h9v9" />
-          </svg>
-        </p>
+      <a href="{{.Metadata.ReferenceLink}}" target="_blank" rel="noopener noreferrer"
+        class="group block rounded-xl border border-border bg-surface p-5 transition hover:border-accent/45 hover:shadow-xs">
+        <div class="flex items-center justify-between gap-3">
+          <span class="text-sm font-semibold text-accent tabular-nums">
+            {{.Metadata.Book}} {{.Metadata.Chapter}}:{{.Metadata.Verse}}
+          </span>
+          <span class="inline-flex items-center gap-1 text-xs font-medium text-ink-faint group-hover:text-accent transition-colors">
+            Read chapter
+            <svg viewBox="0 0 24 24" class="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </span>
+        </div>
         {{with verse .Text}}
-        <p class="mt-2 text-2xl leading-relaxed text-pretty transition-colors group-hover:text-plum">{{.Text}}</p>
-        {{range .Notes}}
-        <p class="mt-2 text-base italic text-ink-soft"><span class="not-italic text-gold" aria-hidden="true">&dagger;</span> {{.Term}}: <span class="not-italic">{{.Note}}</span></p>
+        <p class="verse-text mt-2.5 text-base sm:text-[1.0625rem] leading-7 text-ink text-pretty">{{.Text}}</p>
+        {{if .Notes}}
+        <div class="mt-3.5 pt-3 border-t border-border/70 space-y-1.5">
+          {{range .Notes}}
+          <p class="text-xs sm:text-sm leading-relaxed text-ink-muted">
+            <span class="inline-block mr-1.5 size-1.5 rounded-full bg-gold align-middle" aria-hidden="true"></span><span class="font-medium text-ink">{{.Term}}:</span> {{.Note}}
+          </p>
+          {{end}}
+        </div>
         {{end}}
         {{end}}
       </a>

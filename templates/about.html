@@ -1,36 +1,52 @@
 {{define "about"}}
 {{template "header"}}
-    <article class="pt-16 sm:pt-24">
-      <header class="text-center">
-        <h1 class="text-5xl sm:text-6xl font-medium tracking-tight">About</h1>
-        <div class="mt-8">{{template "ornament"}}</div>
+    <article class="pt-10 sm:pt-16 pb-4">
+      <header class="pb-8 border-b border-border">
+        <p class="text-xs font-semibold uppercase tracking-wider text-accent">About</p>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-ink">About BibleSearch</h1>
+        <p class="mt-3 text-base sm:text-lg leading-relaxed text-ink-muted max-w-2xl">
+          BibleSearch is a semantic search engine for the Holy Bible, built for the verse you have in mind when you can't quite remember its exact words.
+        </p>
       </header>
 
-      <div class="mt-12 space-y-6 text-xl leading-relaxed text-pretty">
-        <p class="drop-cap">
-          BibleSearch is a search engine for the Holy Bible. It's for the verse you have in the back of your mind
-          but can't quite remember the words to.
-        </p>
+      <div class="mt-8 space-y-8 max-w-2xl">
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold tracking-tight text-ink">Searching by meaning</h2>
+          <p class="text-base leading-7 text-ink-muted">
+            Most Bible search looks for the exact words you type. BibleSearch uses <span class="font-medium text-ink">vector search</span> instead. Every verse has been turned into a list of numbers that describes what it means, like a point on a map where verses about similar things sit close together.
+          </p>
+          <p class="text-base leading-7 text-ink-muted">
+            When you search, your words are placed on the same map, and the verses nearest to them are returned.
+          </p>
+          <div class="rounded-xl border border-border bg-surface p-4 text-sm grid sm:grid-cols-[1fr_auto_1fr] items-center gap-3">
+            <div>
+              <p class="text-xs font-medium uppercase tracking-wider text-ink-faint">You search</p>
+              <p class="mt-1 font-medium text-ink">“don't worry about tomorrow”</p>
+            </div>
+            <svg viewBox="0 0 24 24" class="size-4 text-gold rotate-90 sm:rotate-0 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+            <div>
+              <p class="text-xs font-medium uppercase tracking-wider text-ink-faint">Finds Matthew 6:34</p>
+              <p class="mt-1 font-medium text-ink">“take therefore no thought for the morrow”</p>
+            </div>
+          </div>
+        </section>
 
-        <h2 class="pt-8 text-3xl font-medium tracking-tight">Searching by meaning</h2>
-        <p>
-          Most Bible search looks for the exact words you type. BibleSearch uses what's called a
-          <em>vector search</em> instead. Every verse has been turned into a list of numbers that describes what it
-          means, like a point on a map where verses about similar things sit close together.
-        </p>
-        <p>
-          When you search, your words are placed on the same map, and the verses nearest to them are returned. That's
-          why a search like “don't worry about tomorrow” finds “take therefore no thought for the morrow”, even though
-          they share almost no words.
-        </p>
-
-        <h2 class="pt-8 text-3xl font-medium tracking-tight">How it was made</h2>
-        <p>
-          All 31,100 verses of the King James Version were turned into vectors with OpenAI's
-          <em>text-embedding-3-small</em> model and stored in Chroma, a vector database. The site itself is written in
-          Go, with htmx and Tailwind for the pages. The whole project is open source and can be found on
-          <a href="https://github.com/LukeTarr/BibleSearch" class="text-plum underline decoration-plum/40 underline-offset-4 hover:decoration-plum transition-colors">GitHub</a>.
-        </p>
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold tracking-tight text-ink">How it was made</h2>
+          <p class="text-base leading-7 text-ink-muted">
+            All 31,100 verses of the King James Version were turned into vectors with OpenAI's
+            <code class="rounded-md border border-border bg-surface px-1.5 py-0.5 text-sm font-mono text-ink">text-embedding-3-small</code>
+            model and stored in Chroma, a vector database. The site itself is written in Go, with htmx and Tailwind for the pages.
+          </p>
+          <p class="text-base leading-7 text-ink-muted">
+            The project is open source on
+            <a href="https://github.com/LukeTarr/BibleSearch" class="font-medium text-accent underline decoration-accent/35 underline-offset-4 hover:decoration-accent transition-colors">GitHub</a>,
+            and the JSON endpoints are documented in the
+            <a href="/swagger/" hx-boost="false" class="font-medium text-accent underline decoration-accent/35 underline-offset-4 hover:decoration-accent transition-colors">API reference</a>.
+          </p>
+        </section>
       </div>
     </article>
 {{template "footer"}}
