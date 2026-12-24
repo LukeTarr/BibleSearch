@@ -26,7 +26,7 @@ var BookAbbrevMap = map[string]string{
 	"Isaiah":          "Isa",
 	"Jeremiah":        "Jer",
 	"Lamentations":    "Lam",
-	"Ezekiel":         "Eze",
+	"Ezekiel":         "Ezk",
 	"Daniel":          "Dan",
 	"Hosea":           "Hos",
 	"Joel":            "Joe",
